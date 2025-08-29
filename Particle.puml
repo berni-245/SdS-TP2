@@ -1,0 +1,63 @@
+@startuml
+'https://plantuml.com/class-diagram
+left to right direction
+
+class OffLatticeSimulation {
+    + {static} void main(String[] args)
+}
+
+class ParticleGenerator {
+    + {static} void generate(int N, double L, Consumer<Particle> addOp, double v, double noise, boolean randNeighborDir)
+}
+
+class Particle {
+    - {static} double halfNoise
+    - {static} boolean randomNeighborDirection
+    - {static} double speed
+    - int id
+    - double x
+    - double y
+    - double direction
+    - List<Double> neighborDirections
+    - Random randomGenerator
+
+    + Particle(double x, double y, double direction)
+    + void addNeighborDirection(Double neighborDirection)
+    + void resetNeighbors()
+    + double getDistance(Particle p, double L)
+    + void move(double L)
+    - void moveToAverageNeighborDirection()
+    - void moveToRandomNeighborDirection()
+    + void {static} setSpeed(double speed)
+    + void {static} setNoise(double noise)
+    + void {static} setRandomNeighborDirection(boolean randNeighborDir)
+}
+
+class Grid {
+    - double L
+    - int M
+    - int maxEpoch
+    - double neighborRadius
+    - double cellLength
+    - int epoch
+    - List<List<Particle>> grid
+    - List<Particle> particles
+    + Grid(double L, int M, int maxEpoch, double neighborRadius)
+    + Grid(double L, int maxEpoch, double neighborRadius)
+    + void addParticle(Particle particle)
+    - void addParticleToGrid(Particle particle)
+    + Iterator<List<Particle>> iterator()
+    + void performCellIndexMethod()
+    - List<Particle> getAboveAndRightAdjacentParticles(int cellIndex, Particle particle)
+    - List<Particle> getCurrentCellParticles(int i, Particle p)
+}
+
+interface Iterable
+
+Grid ..|> Iterable
+OffLatticeSimulation --> ParticleGenerator : uses
+Grid *.. Particle
+OffLatticeSimulation --> Grid : uses
+
+
+@enduml
